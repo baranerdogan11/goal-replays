@@ -1,0 +1,7 @@
+# Saved WhoScored pages stay local: they are the raw source, not ours to republish.
+whoscored-pages/
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.claude/

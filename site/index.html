@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build-Up — Premier League goal replays</title>
+<meta name="description" content="Every Premier League goal of the matchweek, replayed pass by pass.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <h1>Build-Up</h1>
+    <p id="week-label"></p>
+  </div>
+  <nav id="matches" class="matches" aria-label="Matches"></nav>
+</header>
+
+<main>
+  <section class="stage" aria-label="Goal replay">
+    <div id="goals" class="goals" role="tablist" aria-label="Goals in this match"></div>
+
+    <div class="pitch-wrap">
+      <svg id="pitch" viewBox="-5 -3 115 74" role="img" aria-labelledby="pitch-title"></svg>
+      <div class="direction"><span id="attacking"></span><span aria-hidden="true"> →</span></div>
+      <p id="empty" class="empty" hidden>No goals in this match.</p>
+    </div>
+
+    <div class="transport" id="transport">
+      <button id="prev" class="icon" aria-label="Previous step" title="Previous step (←)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14M19 5 9.5 12 19 19Z"/></svg>
+      </button>
+      <button id="play" class="icon primary" aria-label="Play" title="Play / pause (space)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path id="play-shape" d="M7 4.5v15l13-7.5Z"/></svg>
+      </button>
+      <button id="next" class="icon" aria-label="Next step" title="Next step (→)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5v14M5 5l9.5 7L5 19Z"/></svg>
+      </button>
+      <input id="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Replay position">
+      <div class="speeds" role="group" aria-label="Playback speed">
+        <button data-speed="0.5">0.5×</button>
+        <button data-speed="1" class="on">1×</button>
+        <button data-speed="2">2×</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel" aria-label="Goal details">
+    <div class="scoreline" id="scoreline"></div>
+    <div class="goal-head">
+      <p class="minute" id="minute"></p>
+      <h2 id="scorer"></h2>
+      <p class="facts" id="facts"></p>
+    </div>
+    <div class="mouth" id="mouth-wrap">
+      <svg id="mouth" viewBox="-6 -6 85.2 36.4" role="img" aria-label="Where the shot crossed the line"></svg>
+    </div>
+    <h3 class="steps-title">The move</h3>
+    <ol id="steps" class="steps"></ol>
+    <ul class="legend" aria-label="Legend">
+      <li><i class="k pass"></i>Pass</li>
+      <li><i class="k carry"></i>Carry</li>
+      <li><i class="k loose"></i>Loose ball</li>
+      <li><i class="k shot"></i>Shot</li>
+    </ul>
+  </aside>
+</main>
+
+<footer>
+  <p>Event data: Opta, via WhoScored. Carries are inferred from the gap between consecutive events.
+  A non-commercial portfolio project, not affiliated with the Premier League or its clubs.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="replay.js"></script>
+</body>
+</html>
