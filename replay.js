@@ -8,6 +8,8 @@
 
   const $ = (id) => document.getElementById(id);
   const pitch = $("pitch"), mouth = $("mouth");
+  const theme = new URLSearchParams(location.search).get("theme");
+  if (theme) document.documentElement.dataset.theme = theme;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function svg(tag, attrs, parent) {
